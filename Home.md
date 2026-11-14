@@ -1,3 +1,5 @@
+# Custom companions
+
 Companion can load any number of companion sets from your config folder. A set is a JSON file plus the images it references. Once installed, you can switch sets, resize the companion, change its animation speed, and place it in any corner of the screen.
 
 > [!NOTE]
