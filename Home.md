@@ -182,15 +182,15 @@ Entries are loaded in array order. If an entry cannot be found or fails to load,
 
 ## Examples
 
-Example sets live in [`public/companion`](public/companion):
+Example sets live in [`public/companion`](https://github.com/NotNightSky/Companion/tree/HEAD/public/companion):
 
 | Set | Contents | Demonstrates | Suggested values |
 | --- | --- | --- | --- |
-| [`cat`](public/companion/cat) | `cat.json`, `cat_0.png`, `cat_1.png` | 2-frame PNG loop | 100×100, 1000 ms |
-| [`cat_alt`](public/companion/cat_alt) | `cat_alt.json`, `l0.png`–`l3.png` | 4-frame PNG loop | 32×16, 1000 ms |
-| [`hsr`](public/companion/hsr) | `hsr.json`, `frame_0.png`–`frame_9.png` | 10-frame PNG loop | 100×100, 100 ms |
-| [`hsr2`](public/companion/hsr2) | `hsr2.json`, `image.gif` | Animated GIF | 100×100, 100 ms |
-| [`ilovecats`](public/companion/ilovecats) | `ilovecats.json`, `ilovecats.png` | Minimal single-image set | None |
+| [`cat`](https://github.com/NotNightSky/Companion/tree/HEAD/public/companion/cat) | `cat.json`, `cat_0.png`, `cat_1.png` | 2-frame PNG loop | 100×100, 1000 ms |
+| [`cat_alt`](https://github.com/NotNightSky/Companion/tree/HEAD/public/companion/cat_alt) | `cat_alt.json`, `l0.png`–`l3.png` | 4-frame PNG loop | 32×16, 1000 ms |
+| [`hsr`](https://github.com/NotNightSky/Companion/tree/HEAD/public/companion/hsr) | `hsr.json`, `frame_0.png`–`frame_9.png` | 10-frame PNG loop | 100×100, 100 ms |
+| [`hsr2`](https://github.com/NotNightSky/Companion/tree/HEAD/public/companion/hsr2) | `hsr2.json`, `image.gif` | Animated GIF | 100×100, 100 ms |
+| [`ilovecats`](https://github.com/NotNightSky/Companion/tree/HEAD/public/companion/ilovecats) | `ilovecats.json`, `ilovecats.png` | Minimal single-image set | None |
 
 To try one, copy its folder into `config/companion/`, restart the client, then select it from **ModMenu → Companion**.
 
