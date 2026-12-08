@@ -1,6 +1,6 @@
 # Custom companions
 
-Companion can load any number of companion sets from your config folder. A set is a JSON file plus the images it references. Once installed, you can switch sets, resize the companion, change its animation speed, and place it in any corner of the screen.
+Companion can load any number of companion sets from your config folder and display multiple independent companions at once. A set is a JSON file plus the images it references. Each companion has its own selected set, size, animation speed, anchor, offset, visibility, and opacity.
 
 > [!NOTE]
 > Always set the anchor relative to the corner the companion is placed.
@@ -11,12 +11,23 @@ Companion can load any number of companion sets from your config folder. A set i
 2. Create a folder for your companion, for example `config/companion/my_companion/`.
 3. Add a JSON file and the images it references.
 4. Restart Minecraft.
-5. Open **ModMenu → Companion** and use the set switcher:
+5. Open **ModMenu → Companion**. Use the companion list on the left to select the companion you want to edit.
+6. Use **Add** to create another companion. It copies the selected companion and is offset slightly so you can see it immediately. Use **Remove** to delete the selected companion; the last one cannot be removed.
+7. Use the set switcher for the selected companion:
    - Left-click: previous set
    - Right-click: next set
-6. Adjust size, frametime, anchor, offset, visibility, and opacity, or use **Move…** to drag the companion into place.
+8. Adjust size, frametime, anchor, offset, visibility, and opacity, or use **Move…** to drag the selected companion into place.
 
 ## Current capabilities
+
+### Multiple companions
+
+- Every companion is configured independently.
+- Use the companion list in the config screen to select which companion the settings apply to.
+- **Add** copies the selected companion, including its texture set and settings, then offsets it by 16 pixels.
+- **Remove** deletes the selected companion and is disabled when only one companion remains.
+- The selected companion is remembered in `config/companion/config.json` and restored on the next launch.
+- Companions can share a texture set or use different sets.
 
 ### File formats
 
@@ -37,15 +48,17 @@ Companion can load any number of companion sets from your config folder. A set i
 
 ### Customization
 
+All settings below apply to the selected companion.
+
 - **Width / height** — resize the companion independently of the source image.
-- **Frametime** — milliseconds per frame. used to control the animation speed.
+- **Frametime** — milliseconds per frame. Used to control the animation speed.
 - **Anchor** — `top_left`, `top_right`, `bottom_left`, or `bottom_right`.
 - **Offset X / Y** — move the companion away from its anchor.
 - **Visible** — show or hide the companion.
 - **Opacity** — 0–100%.
-- **Move…** — drag the companion directly on screen.
+- **Move…** — drag the selected companion directly on screen.
 
-Defaults when no config exists: 32×16 size, 1000 ms frametime, `bottom_right` anchor.
+Defaults for a new companion: 32×16 size, 1000 ms frametime, `bottom_right` anchor.
 
 Editable ranges in the config screen: width/height 1–2048, frametime 1–10000 ms, offsets -4096–4096, opacity 0–100%.
 
@@ -55,13 +68,47 @@ Editable ranges in the config screen: width/height 1–2048, frametime 1–10000
 - Any file named `config.json` is reserved and ignored.
 - A JSON file must contain a `textures` array to be treated as a set.
 - Sets are sorted alphabetically by path.
-- The selected set is saved in `config/companion/config.json` and restored on the next launch.
-- If the saved set is missing, the first available set is used.
+- Each companion remembers its own selected set in `config/companion/config.json`.
+- If a companion's saved set is missing, the first available set is used.
 - The name shown in the switcher is the JSON filename without `.json`; the `name` field is not used for this.
+- New sets are discovered when the client starts, so restart Minecraft after adding or removing set files.
 
 ### Suggested values
 
-A set can recommend a width, height, and frametime. These appear as small **suggested** buttons next to the matching fields in the config screen. Click a button to apply that value. Suggested values are not applied automatically when switching sets.
+A set can recommend a width, height, and frametime. These appear as small **suggested** buttons next to the matching fields in the config screen. Click a button to apply that value to the selected companion. Suggested values are not applied automatically when switching sets.
+
+### Companion config
+
+Companion stores its state in `config/companion/config.json`. The file is managed by the config screen; manual editing is usually unnecessary.
+
+```json
+{
+  "schema": 2,
+  "active": 0,
+  "companions": [
+    {
+      "selected": "my_companion/my_companion.json",
+      "position": {
+        "anchor": "bottom_right",
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "width": 100,
+      "height": 100,
+      "frametime": 100,
+      "visible": true,
+      "opacity": 1.0
+    }
+  ]
+}
+```
+
+- `active` is the index of the selected companion in the `companions` array.
+- Each entry in `companions` stores one companion's set and settings.
+- Existing schema 1 configs are migrated automatically to a single companion.
+- A JSON file named `config.json` is reserved for this config and is never loaded as a texture set.
 
 ## Companion JSON
 
@@ -154,3 +201,6 @@ To try one, copy its folder into `config/companion/`, restart the client, then s
 - **The animation speed is wrong** - `frametime` is a single per-frame delay for the whole set. GIF-embedded delays are not used.
 - **The switcher shows the wrong name** - The label comes from the JSON filename, not the `name` field.
 - **Suggested values did nothing** - Suggested values are applied only when you click their **suggested** buttons.
+- **Settings changed the wrong companion** - Select the intended companion in the list on the left first; all fields edit the selected companion.
+- **A newly added companion is not visible** - New companions are added at the selected companion's position with a small offset and are always visible. If it is still off-screen, select it and use **Move…**.
+- **Remove is disabled** - At least one companion must remain, so the last companion cannot be removed.
